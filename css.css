@@ -1,0 +1,406 @@
+*{
+    box-sizing: border-box;
+    font-family: 'Comfortaa', cursive;
+}
+body{
+    z-index: 0;
+    background-color: #2f302e;
+    margin: 0;
+    padding: 0;
+}
+
+/* --------- Menú ---------- */
+header{
+    z-index: 1;
+    border-radius: 0% 0% 5% 5%;
+    background-color: #7bdb53;
+    height: auto;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    box-sizing: border-box;
+    height: 100px;
+    transition: 0.5s;
+}
+.icono{
+    border-radius: 50%;
+}
+a{
+    text-decoration: none;
+}
+.menu_index{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+}
+#btn_registrarse{
+    margin: 5px;
+    padding: 10px 24px;
+    border: 3px solid black;
+    border-radius: 30px;
+    background-color: var(--main-color);
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.5s;
+}
+#btn_ingresar, .btn_select{
+    margin: 5px;
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: 3px solid #fffb00;
+    background-color: #fffb00;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.5s;
+}
+            /* ----------- Menú Modal Registrarse ------------- */
+            .modal_select, .modal_artista, .modal_participante, .modalPersPerf, .modalSubirPieza{
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #111111bd;
+                display: flex;
+                opacity: 0;
+                pointer-events: none;
+                z-index: 1;
+                transition: opacity .6s;
+                --transform: translateY(-100vh);
+                --transition: transform .8s;
+            }
+            .select_contenedor, .contenedorPP, .contenedorSP{
+                text-align: center;
+                margin: auto;
+                width: 90%;
+                max-width: 800px;
+                max-height: 90%;
+                background-color: #222222;
+                color: aliceblue;
+                box-shadow: 2px 2px 2px #eff3ec;
+                border-radius: 6px;
+                padding: 3em 2.5em;
+                transform: var(--transform);
+                transition: var(--transition);
+            }
+            .contenedor_artista, .contenedor_participante{
+                text-align: center;
+                margin: auto;
+                width: 90%;
+                max-width: 450px;
+                max-height: 90%;
+                background-color: #222222;
+                color: aliceblue;
+                box-shadow: 2px 2px 2px #eff3ec;
+                border-radius: 6px;
+                padding: 3em 2.5em;
+                transform: var(--transform);
+                transition: var(--transition);
+            }
+            .flex_select{
+                display: flex;
+                flex-direction: column;
+                flex-wrap: nowrap;
+            }
+            .flex_select > div{
+                margin: 4px;
+                padding: 0 2px 0 2px;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                justify-content: space-around;
+            }
+            .flex_select > .div_cancelar{
+                margin-top: 20px;
+                justify-content: center;
+            }
+            .btn_select{
+                width: 10em;
+            }
+            .flex_select > .select_artista{
+                margin-left: -30px;
+            }
+            hr{
+                margin: 5px;
+                border-color: rgb(105, 102, 102);
+                border-style: ridge;
+            }
+            .btn_cancelar, .btn_cancelar_art, .btn_cancelar_part{
+                margin: 15px;
+                border-radius: 30px;
+                background-color: #535353;
+                color: aliceblue;
+                height: 2.5em;
+                width: 8em;
+                transition: 0.5s;
+                cursor: pointer;
+                border: none;
+            }
+            /* ----------- Menu Modal Registrarse Hover ----------- */
+            .btn_cancelar:hover, .btn_cancelar_art:hover, .btn_cancelar_part{
+                background-color: #313131;
+            }
+
+            /* ----------- Clase que se agrega al Modal Registrarse ----------- */
+            .mostrar_modal{
+                opacity: 1;
+                pointer-events: unset;
+                transition: opacity .6s;
+                --transform: translateY(0);
+            }
+
+            /* ----------- Menú Modal Ingresar ---------------- */
+            .modal_ingresar{
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #111111bd;
+                display: flex;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .6s;
+                --transform: translateY(-100vh);
+                --transition: transform .8s;
+            }
+            .contenedor_ingresar{
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+                margin: auto;
+                width: 90%;
+                max-width: 450px;
+                max-height: 90%;
+                background-color: #222222;
+                color: aliceblue;
+                box-shadow: 2px 2px 2px #eff3ec;
+                border-radius: 6px;
+                padding: 3em 2.5em;
+                transform: var(--transform);
+                transition: var(--transition);
+            }
+            .contenedor_horizontal{
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .form_artista, .form_participante{
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                justify-content: center;
+            }
+            .form_vert{
+                display: flex;
+                flex-direction: column;
+            }
+            .form_final{
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .btn_hecho{
+                margin: 15px;
+                border-radius: 30px;
+                background-color: #fffb00;
+                color: rgb(0, 0, 0);
+                height: 2.5em;
+                width: 8em;
+                transition: 0.5s;
+                cursor: pointer;
+                border: none;
+            }
+            .form_vert > *{
+                margin: 3px;
+            }
+            .input {
+                position: relative;
+                background: linear-gradient(21deg, #2ca500, #003f05);
+                padding: .5px;
+                display: inline-block;
+                border-radius: 9999em;
+            }
+            .input *:not(span) {
+                position: relative;
+                display: inherit;
+                border-radius: inherit;
+                margin: 0;
+                border: none;
+                outline: none;
+                padding: 0 0.325em;
+                z-index: 0;
+            }
+            .input *:not(span):focus + span {
+                opacity: 1;
+                transform: scale(1);
+            }
+            .input span {
+                transform: scale(0.993, 0.94);
+                transition: transform 0.5s, opacity 0.25s;
+                opacity: 0;
+                position: absolute;
+                z-index: -1;
+                margin: 4px;
+                left: 0;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                border-radius: inherit;
+                pointer-events: none;
+                box-shadow: inset 0 0 0 3px rgb(0, 0, 0), 0 0 0 4px rgb(0, 0, 0), 2px -2px 20px #44ff00, -2px 2px 20px #00b30f;
+            }
+            input {
+                font-family: inherit;
+                line-height: inherit;
+                background-color: #000000;
+                color: aliceblue;
+            }
+            ::placeholder {
+                color: #808080;
+            }
+
+            /* -------------- Menú Modal Ingresar Hover -------------------- */
+            .btn_hecho:hover{
+                color: aliceblue;
+                background-color: #315f06;
+                border: 3px solid #315f06;
+            }
+
+            /* --------------- Clase que se agrega al Modal Ingresar -------------- */
+            .modal_show{
+                opacity: 1;
+                pointer-events: unset;
+                transition: opacity .6s;
+                --transform: translateY(0);
+            }
+            .modal-term{
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #111111bd;
+                display: flex;
+                transition: opacity .4s;
+            }
+            .term-cont{
+                margin: auto;
+                color: aliceblue;
+                width: 80%;
+                max-width: 1000px;
+                max-height: 90%;
+                border-radius: 6px;
+                padding: 3em 2.5em;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                background-color: #222222;
+            }
+            .term-cont > p{
+                font-size: 12px;
+            }
+            .modal-term-hide{
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .4s;
+            }
+/* ----------- Menú hover -------------- */
+#btn_registrarse:hover, #btn_ingresar:hover, .btn_select:hover{
+    color: aliceblue;
+    background-color: #315f06;
+    border: 3px solid #315f06;
+}
+
+/* ----------- Encabezado -------------- */
+.encabezado{
+    display: block;
+    width: 70%;
+    margin: 8em auto auto auto;
+}
+
+/* ----------- Galería ----------------- */
+.fila{
+    display: flex;
+    padding: 7px;
+    flex-wrap: wrap;
+}
+.columna{
+    flex: 25%;
+    padding: 7px;
+}
+.columna img{
+    margin-top: 7px;
+}
+.elemento{
+    outline: 2px solid;
+    background-color: #000000;
+    box-shadow: 4px 4px 4px #eff3ec;
+    transition: 0.15s;
+    border-radius: 8px;
+    padding: 3px;
+    margin: 10px 0 10px 0;
+}
+.elemento > img{
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.elemento > div{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: -15px 8px -15px 8px;
+}
+div > h3, h5, h1{
+    color: aliceblue;
+}
+.nombre_artista, .like{
+    cursor: pointer;
+}
+.like{
+    color: aliceblue;
+}
+/* ------------- Galería Hover --------------- */
+.elemento:hover{
+    transform: scale(1.02);
+}
+
+/* ------------- Responsive ------------- */
+@media (max-width: 800px){
+    .columna{
+        flex: 25%;
+    }
+}
+@media (max-width: 600px){
+    .columna{
+        flex: 50%;
+    }
+    .icono{
+        width: 60px;
+        height: 60px;
+    }
+    .logo{
+        width: 100px;
+        height: 47px;
+    }
+    #btn_registrarse, #btn_ingresar{
+        width: 70px;
+        height: 10px;
+        font-size: 8px;
+    }
+    #btn_registrarse{
+        margin-left: -40px;
+    }
+}

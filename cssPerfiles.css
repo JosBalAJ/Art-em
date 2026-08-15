@@ -1,0 +1,195 @@
+header>h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5.7em;
+    color: rgb(29, 29, 29);
+    margin-top: 90px;
+}
+
+body {
+    margin-top: 5.5em;
+    text-align: center;
+}
+
+.presentacion {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.adornoIzq,
+.adornoDer {
+    max-width: 30%;
+    z-index: -1;
+}
+
+.adornoIzq>img,
+.adornoDer>img {
+    pointer-events: none;
+}
+
+.infoArtista {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 39%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.infoArtista>img {
+    margin: 0 2.5em 0 2.5em;
+}
+
+.info {
+    text-align: center;
+}
+
+.info>h3 {
+    font-size: 1.3em;
+}
+
+.buscador {
+    width: 25em;
+    height: 1.9em;
+}
+
+.txtBuscar {
+    width: 30em;
+    height: 2em;
+    z-index: 0;
+}
+
+.btn_select {
+    height: 2.5em;
+    width: 5em;
+    font-size: 1em;
+}
+
+.otroModal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    transition: opacity 0.3s ease-in-out;
+}
+
+.otroModal-contenido {
+    background-color: #2f302e;
+    border-radius: 5px;
+    margin: 30px;
+    padding: 30px;
+    display: flex;
+    flex-direction: row;
+    width: 95%;
+    object-fit: contain;
+}
+
+.otroCerrar {
+    background-color: #fffb00;
+    border-radius: 100%;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    color: #000000;
+    float: right;
+    font-size: 50px;
+    font-weight: bold;
+    box-shadow: inset 0px 0px 17px 0px rgba(0, 0, 0, 0.3);
+    transition: 0.5s;
+}
+
+.otroCerrar:hover,
+.otroCerrar:focus {
+    background-color: #315f06;
+    color: aliceblue;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#miOtroModal img {
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 10px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+
+.otraDer {
+    margin: 0 0 0 15px;
+}
+
+h1,
+h2,
+p {
+    color: aliceblue;
+}
+
+.otraDer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.otroArr{
+    text-align: left;
+}
+
+.archivo{
+    border-radius: 5em;
+}
+
+.form_vert{
+    text-align: left;
+}
+
+.datos{
+    margin-top: -4px;
+}
+
+.tituloSup{
+    margin-top: -20px;
+}
+
+#hrHab{
+    margin: 27px 0 10px 0;
+}
+
+#adornos{
+    border-radius: 100px;
+    background-color: #000000;
+    color: aliceblue;
+}
+
+.separadores{
+    margin: 10px 0 10px 0;
+}
+
+#descripcionPieza{
+    background-color: #000000;
+    color: aliceblue;
+    resize: none;
+    border-radius: 10px;
+}
+
+.fotoPerfilArtista{
+    border-radius: 50%;
+}
+
+.btn_hecho{
+    width: 10em;
+    margin-left: -.9em;
+}
+
+@media (max-width: 600px){
+    .nombreArtEnc{
+        font-size: 50px;
+        margin-top: 40px;
+    }
+    .usuario{
+        margin: 0;
+    }
+}

@@ -1,0 +1,496 @@
+/* --------- Botón Usuario ---------- */
+.usuario {
+    width: 150px;
+    cursor: pointer;
+}
+.nombre {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fffb00;
+    padding: 14px;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 0 40px -10px #000;
+    color: #505050;
+    text-align: center;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.5s;
+}
+.nombre > span {
+    float: right;
+    font-size: 18px !important;
+}
+.despliegue {
+    width: 180px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 40px -10px #000;
+    color: #000000;
+	text-align: center;
+    margin-top: 24px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all .5s;
+    position: absolute;
+}
+.abajo {
+    max-height: 200px;
+}
+.flecha {
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid #fff;
+    position: absolute;
+    right: 20px;
+    bottom: -24px;
+    display: none;
+}
+.flecha.gone {
+    display: block;
+}
+.despliegue > p {
+    padding: 15px 14px;
+    margin: 0;
+    border-radius: 5px;
+    transition: all .1s;
+    color: #000;
+}
+/* --------- Botón Usuario Hover ---------- */
+.nombre:hover {
+    color: aliceblue;
+    background-color: #315f06;
+}
+.despliegue > p:hover {
+    background: #fffb00;
+    -webkit-transform: scale(1.05);
+    color: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 30px -10px #000;
+}
+
+/* --------- Carrusel Artistas ---------- */
+.carrusel_contenedor {
+    padding: 20px;
+    margin-top: 7em;
+    background: #2f302e
+}
+.tarjetas_carrusel {
+    --card-width: 80%;
+    --card-max-width: 280px;
+    --card-height: 350px;
+    --carousel-min-width: 600px;
+    z-index: 0;
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    height: var(--card-height);
+    min-width: var(--carousel-min-width);
+    transition: filter .3s ease;
+}
+.tarjetas_carrusel.regreso_suave {
+    transition: all .2s ease;
+}
+.tarjetas_carrusel .tarjeta {
+    background: #222222;
+    color: aliceblue;
+    width: var(--card-width);
+    max-width: var(--card-max-width);
+    text-align: center;
+    padding: 1em;
+    min-width: 250px;
+    height: var(--card-height);
+    position: absolute;
+    margin: 0 auto;
+    transition: inherit;
+    -webkit-box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.3);
+    -moz-box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    filter: brightness(.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 4px #eff3ec;
+}
+.tarjeta.highlight {
+    filter: brightness(1)
+}
+
+.img_contenedor {
+    width: 10em;
+    height: 10em;
+    position: relative;
+    background-size: cover;
+    margin-bottom: 2em;
+    border-radius: 100%;
+    padding: 1em;
+    -webkit-box-shadow: inset 0px 0px 17px 0px rgba(0, 0, 0, 0.3);
+    -moz-box-shadow: inset 0px 0px 17px 0px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0px 0px 17px 0px rgba(0, 0, 0, 0.3);
+
+}
+.img_contenedor::after {
+    content: "";
+    display: block;
+    width: 120%;
+    height: 120%;
+    border: solid 5px rgba(255, 255, 255, 0.233);
+    border-radius: 100%;
+    position: absolute;
+    top: calc(-10% - 3px);
+    left: calc(-10% - 3px);
+}
+.tarjeta > p{
+    margin-bottom: -7px;
+    font-size: 25px;
+    cursor: pointer;
+}
+@media screen and (max-width: 640px) {
+    .tarjetas_carrusel {
+        margin-left: calc((100vw - var(--carousel-min-width) - 40px) / 2)
+    }
+	.usuario{
+		width: 100px;
+		height: 30px;
+		margin-right: 100px;
+	}
+	.despliegue{
+		width: 140px;
+	}
+	.abajo{
+		margin-right: 20px;
+	}
+}
+
+/* ********* Ventana Modal Imagenes ******** */
+.modal {
+    display: none; /* ocultar ventana modal por defecto */
+    position: fixed; /* posición fija */
+    z-index: 1; /* poner la ventana modal en la parte superior */
+    left: 0;
+    top: 0;
+    width: 100%; /* ancho de la ventana modal */
+    height: 100%; /* altura de la ventana modal */
+    overflow: auto; /* permitir desplazamiento vertical si el contenido es más largo que la ventana modal */
+    background-color: rgba(0,0,0,0.8); /* color de fondo semitransparente */
+  transition: opacity 0.3s ease-in-out; /* Agregar la transición */
+  }
+  
+  /* estilo del contenido de la ventana modal */
+  .modal-contenido {
+    background-color: #2f302e;
+    border-radius: 5px;
+    margin: 30px;
+    padding: 30px;
+    display: flex;
+    flex-direction: row;
+    width: 95%; /* ancho del contenido */
+    object-fit: contain; /* ajustar la imagen al contenedor */
+  }
+  
+  /* estilo del botón de cierre */
+  .cerrar {
+    background-color: #fffb00;
+    border-radius: 100%;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    color: #000000; /* color de texto gris */
+    float: right; /* flotar a la derecha */
+    font-size: 50px;
+    font-weight: bold;
+    box-shadow: inset 0px 0px 17px 0px rgba(0, 0, 0, 0.3);
+    transition: 0.5s;
+  }
+  
+  /* hover del botón de cierre */
+  .cerrar:hover,
+  .cerrar:focus {
+    background-color: #315f06;
+    color: aliceblue; /* color de texto blanco */
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  #miModal img {
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 10px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+  }
+  
+  .der{
+    margin: 0 0 0 15px;
+  }
+  h1, h2, p{
+    color: aliceblue;
+  }
+  .der{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* ************** Botón Descargar *********** */
+ .dl {
+	 --background: #575757;
+	 --primary: #fffb00;
+	 --border-radius: 4px;
+	 --square-size: 60px;
+	 --progress-color: linear-gradient(to right top, #00fc3f, #085e00);
+	 display: flex;
+	 justify-content: end;
+	 align-items: center;
+}
+ .dl .dl-box {
+	 display: flex;
+	 justify-content: center;
+	 align-items: center;
+	 border-radius: var(--border-radius);
+	 overflow: hidden;
+	 box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 10px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+ .dl .dl-box .dl-button {
+	 width: 55px;
+	 height: 55px;
+	 position: relative;
+	 display: flex;
+	 justify-content: center;
+	 background: var(--primary);
+	 cursor: pointer;
+	 transition: width 0.2s ease-in 0.4s, height 0.2s ease-in 0.4s, background 0.2s ease-in 0.4s;
+}
+ .dl .dl-box .dl-button .arrow {
+	 position: absolute;
+	 top: 20px;
+	 width: 2px;
+	 height: 15px;
+	 background: var(--background);
+	 border-radius: var(--border-radius);
+	 transition: background 0.2s ease-in 0.4s;
+}
+ .dl .dl-box .dl-button .arrow:before, .dl .dl-box .dl-button .arrow:after {
+	 content: "";
+	 display: block;
+	 width: 2px;
+	 height: 8px;
+	 background: var(--background);
+	 position: absolute;
+	 bottom: 0px;
+	 transform-origin: 50% 100%;
+	 border-radius: var(--border-radius);
+	 transition: background 0.2s ease-in 0.4s;
+}
+ .dl .dl-box .dl-button .arrow:before {
+	 transform: rotate(-45deg) translateX(25%);
+}
+ .dl .dl-box .dl-button .arrow:after {
+	 transform: rotate(45deg) translateX(-25%);
+}
+ .dl .dl-box .dl-button .basket {
+	 position: absolute;
+	 width: 40px;
+	 height: 20px;
+	 bottom: 20px;
+	 border-radius: var(--border-radius);
+}
+ .dl .dl-box .dl-button .basket:before, .dl .dl-box .dl-button .basket:after {
+	 content: "";
+	 position: absolute;
+	 bottom: 0;
+	 height: 0;
+	 width: 0;
+	 display: block;
+	 opacity: var(--opacity, 0);
+	 transition: opacity 0.15s linear;
+	 border-bottom: solid 2px var(--primary);
+	 box-sizing: border-box;
+}
+ .dl .dl-box .dl-button .basket:before {
+	 left: calc(40px / 2);
+	 border-right: solid 2px var(--primary);
+	 border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+ .dl .dl-box .dl-button .basket:after {
+	 right: calc(40px / 2);
+	 border-left: solid 2px var(--primary);
+	 border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+ .dl .dl-box .dl-button .basket .basket-top:before, .dl .dl-box .dl-button .basket .basket-top:after {
+	 content: "";
+	 position: absolute;
+	 top: 0;
+	 height: 0;
+	 width: 0;
+	 display: block;
+	 border-top: solid 2px var(--primary);
+}
+ .dl .dl-box .dl-button .basket .basket-top:before {
+	 left: 2px;
+	 border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+ .dl .dl-box .dl-button .basket .basket-top:after {
+	 right: 2px;
+	 border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+ .dl .dl-box .dl-progress {
+	 width: 0px;
+	 height: 100%;
+	 position: relative;
+	 transition: width 0.2s ease-in, height 0s linear 0.2s;
+}
+ .dl .dl-box .dl-progress::after {
+	 content: "";
+	 position: absolute;
+	 top: 100%;
+	 bottom: 0;
+	 left: 0;
+	 width: 100%;
+	 background: var(--progress-color);
+	 transition: top 0s ease 0.4s;
+}
+ .dl .dl-box .dl-progress .check {
+	 position: relative;
+	 z-index: 1;
+	 pointer-events: none;
+	 width: 100%;
+	 height: 100%;
+	 display: flex;
+	 justify-content: center;
+	 align-items: center;
+}
+ .dl .dl-box .dl-progress .check svg {
+	 height: 45px;
+	 width: 45px;
+	 fill: none;
+	 stroke: var(--background);
+	 stroke-width: 6;
+	 stroke-linecap: round;
+	 stroke-linejoin: round;
+	 stroke-dasharray: 100 100;
+	 stroke-dashoffset: 100;
+}
+ .dl.run .dl-box {
+	 height: 100%;
+}
+ .dl.run .dl-box .dl-button {
+	 width: var(--square-size);
+	 height: var(--square-size);
+	 background: var(--background);
+	 transition: width 0.2s ease-out 0.3s, height 0.2s ease-out 0.3s, background 0.2s ease-out 0.3s;
+}
+ .dl.run .dl-box .dl-button .arrow {
+	 background: var(--primary);
+	 transition: background 0.3s ease-in;
+	 animation: arrow-main 0.75s ease-in forwards infinite;
+}
+ .dl.run .dl-box .dl-button .arrow:before, .dl.run .dl-box .dl-button .arrow:after {
+	 transition: background 0.3s ease-in;
+	 background: var(--primary);
+}
+ .dl.run .dl-box .dl-button .arrow:before {
+	 animation: arrow-left 0.75s ease-in forwards infinite;
+}
+ .dl.run .dl-box .dl-button .arrow:after {
+	 animation: arrow-right 0.75s ease-in forwards infinite;
+}
+ .dl.run .dl-box .dl-button .basket:before, .dl.run .dl-box .dl-button .basket:after {
+	 --opacity: 1;
+	 transition: opacity 0s linear 0.3s;
+	 animation: btn-border 0.3s forwards ease-in normal 0.5s;
+}
+ .dl.run .dl-box .dl-button .basket .basket-top:before, .dl.run .dl-box .dl-button .basket .basket-top:after {
+	 animation: btn-border-top 0.3s forwards ease-in normal 0.8s;
+}
+ .dl.run .dl-box .dl-progress {
+	 width: var(--square-size);
+	 height: var(--square-size);
+	 transition: width 0.3s ease-in 0.7s, height 0.3s ease-in 0.7s;
+	 background: var(--background);
+}
+ .dl.run .dl-box .dl-progress::after {
+	 top: 0px;
+	 transition: top 2.5s ease 1.5s;
+}
+ .dl.done .dl-box .dl-button .arrow {
+	 animation-play-state: paused;
+}
+ .dl.done .dl-box .dl-button .arrow:before {
+	 animation-play-state: paused;
+}
+ .dl.done .dl-box .dl-button .arrow:after {
+	 animation-play-state: paused;
+}
+ .dl.done .dl-box .dl-progress .check svg {
+	 animation: check 0.3s ease-in-out forwards;
+}
+ @keyframes arrow-main {
+	 0% {
+		 transform: translateY(0);
+	}
+	 30% {
+		 transform: translateY(-5px);
+	}
+	 80% {
+		 transform: translateY(5px);
+	}
+	 100% {
+		 transform: translateY(0);
+	}
+}
+ @keyframes arrow-left {
+	 0% {
+		 transform: rotate(-45deg) translateX(25%);
+	}
+	 30% {
+		 transform: rotate(-55deg) translateX(25%);
+	}
+	 80% {
+		 transform: rotate(-35deg) translateX(25%);
+	}
+	 100% {
+		 transform: rotate(-45deg) translateX(25%);
+	}
+}
+ @keyframes arrow-right {
+	 0% {
+		 transform: rotate(45deg) translateX(-25%);
+	}
+	 30% {
+		 transform: rotate(55deg) translateX(-25%);
+	}
+	 80% {
+		 transform: rotate(35deg) translateX(-25%);
+	}
+	 100% {
+		 transform: rotate(45deg) translateX(-25%);
+	}
+}
+ @keyframes btn-border {
+	 0% {
+		 width: 0;
+		 height: 0;
+	}
+	 50% {
+		 width: calc(40px / 2);
+		 height: 0;
+	}
+	 100% {
+		 width: calc(40px / 2);
+		 height: 20px;
+	}
+}
+ @keyframes btn-border-top {
+	 0% {
+		 width: 0px;
+	}
+	 100% {
+		 width: 10px;
+	}
+}
+ @keyframes check {
+	 0% {
+		 stroke-dashoffset: 100;
+	}
+	 100% {
+		 stroke-dashoffset: 200;
+	}
+}
+ 
